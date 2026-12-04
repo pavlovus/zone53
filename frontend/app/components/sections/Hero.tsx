@@ -23,7 +23,7 @@ const WORD_TRANSFORM = `translate(${(ART_W - WORD_W) / 2} ${WORDMARK_BASELINE_Y 
 
 export function Hero({ onRequestAccess, onExploreFacility }: HeroProps) {
   return (
-    <section className="relative h-svh min-h-[40rem] lg:h-auto lg:min-h-screen w-full flex flex-col justify-start lg:justify-between pt-16 sm:pt-20 lg:pt-28 pb-8 sm:pb-12 overflow-hidden bg-black">
+    <section data-hud="HERO" className="relative h-svh min-h-[40rem] lg:h-auto lg:min-h-screen w-full flex flex-col justify-start lg:justify-between pt-16 sm:pt-20 lg:pt-28 pb-8 sm:pb-12 overflow-hidden bg-black">
       {/* 1a. Mobile/tablet: the scene takes exactly the space left above the headline card, so the title and
           both buttons are always inside the first screen. The photo is sized and offset in container units
           (cqw/cqh): zoomed 113.6% of the screen width, centred, with the top of the sky cropped so the horizon
@@ -133,8 +133,8 @@ export function Hero({ onRequestAccess, onExploreFacility }: HeroProps) {
               four lines at ~1536px). */}
           <div className="lg:col-span-7 flex flex-col hero-headline-enter">
             <h1 className="font-display uppercase text-4xl sm:text-6xl md:text-7xl lg:text-[length:clamp(4rem,calc(8.75cqw-2px),8rem)] lg:whitespace-nowrap leading-[0.92] tracking-[0.01em] text-white m-0">
-              FIRST IN THE WORLD <br />
-              <span className="text-[#FFCC00]">ROBOTICS & AR LAB.</span>
+              ROBOTICS <br />
+              <span className="text-[#FFCC00]">DESIGN LAB</span>
             </h1>
           </div>
 
@@ -160,7 +160,7 @@ export function Hero({ onRequestAccess, onExploreFacility }: HeroProps) {
                 onClick={onExploreFacility}
                 className="w-full sm:w-auto text-xs sm:text-sm"
               >
-                SEE DEMO ↓
+                SEE THE LAB ↓
               </Button>
             </div>
           </div>

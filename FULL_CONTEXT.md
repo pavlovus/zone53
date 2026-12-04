@@ -12,7 +12,13 @@
 **ZONE 53** is the world's first **AR-Robotics lab and hardware startup hangar**, physically located near **Warsaw, Poland**.
 
 * **Ecosystem Provenance**: ZONE 53 is the flagship initiative of **Epikor** ([epikor.eu](https://epikor.eu/)) and the permanent physical continuation of the **Alien Bazaar** hardware hackathon movement ([alienbazaar.com](https://www.alienbazaar.com/)).
-* **Core Philosophy**:
+* **Positioning (since Dec 2026)**: **the robot design lab**, the first design-focused robotics lab. Robots are designed (form, motion, character, materials), not just engineered.
+* **Core Concept: Three Circles, One Zone**. Zone 53 is where three circles overlap:
+  1. **Tools**: a place that gives you every tool you need to build a robot.
+  2. **People**: a hand-picked community of robot engineers, visionaries and designers, people who create new forms and change the old ones.
+  3. **Art**: a place where robots are seen as their own form of art (form, motion, character).
+  AR keeps its own block ("AR is its keyboard and mouse"), placed after the demo video: important, but not the headline.
+* **Core Philosophy** (AR thesis, now secondary):
   > *"The robot is the next personal computer, and AR is its keyboard and mouse. Instead of a screen and a cursor, the computer acts in the physical world, directed by gesture or voice."*
 * **World Lore & Narrative Foundation**:
   * In the Epikor universe, Zone 53 is the classified skunkworks lab where breakthrough technologies are born (including the iconic *Mask* and integrated robot clusters).

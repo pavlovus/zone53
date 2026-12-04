@@ -1,6 +1,5 @@
 import React from "react";
 import { Button } from "../ui/Button";
-import { TelemetryBadge } from "../ui/TelemetryBadge";
 
 interface BenefitsGridProps {
   onRequestAccess: () => void;
@@ -10,48 +9,48 @@ export function BenefitsGrid({ onRequestAccess }: BenefitsGridProps) {
   const privileges = [
     {
       index: "01",
-      title: "Chat with all startups",
-      desc: "Get a direct line to every startup in the hangar, plus the private chat with other partners.",
+      title: "Talk to every team",
+      desc: "Chat directly with every team in the hangar, and with the other partners.",
     },
     {
       index: "02",
       title: "24/7 hangar access",
-      desc: "Come to the hangar any time, day or night.",
+      desc: "Drop by the hangar any time, day or night.",
     },
     {
       index: "03",
-      title: "Access to all events",
-      desc: "Join every event we run, including the closed demos and showcases.",
+      title: "All our events",
+      desc: "Come to every demo day, design review and private showcase.",
     },
     {
       index: "04",
       title: "Host your own event",
-      desc: "Organise your own event together with our team.",
+      desc: "Run your own event here, with our team helping out.",
     },
     {
       index: "05",
-      title: "Closed media channels",
-      desc: "Get news and updates from our private media channels.",
+      title: "Insider updates",
+      desc: "Behind-the-scenes news and first looks at new robots, before anyone else.",
     },
     {
       index: "06",
-      title: "Find top engineers",
-      desc: "We help you search for top engineers for your consumer robotics team.",
+      title: "Find great people",
+      desc: "We help you find talented robot designers and engineers for your team.",
     },
     {
       index: "07",
-      title: "Consumer robotics & AR consulting",
-      desc: "Get advice and hands-on help to build a consumer robotics or AR product, or to bring one to your customers.",
+      title: "Design help",
+      desc: "Hands-on help with how your robot looks, moves and feels, from the first sketch to a working prototype.",
     },
     {
       index: "08",
-      title: "Launch in Poland",
-      desc: "Get help to launch and sell your consumer robotics product in Poland.",
+      title: "Launch in Europe",
+      desc: "We help you launch and sell your robot in Poland and across the EU.",
     },
   ];
 
   return (
-    <section
+    <section data-hud="PARTNERS"
       id="strategic-privileges"
       className="relative py-20 sm:py-32 bg-black/50 border-b border-[#222222]"
       aria-label="8 Strategic Privileges for Partners and Allocators"
@@ -59,15 +58,12 @@ export function BenefitsGrid({ onRequestAccess }: BenefitsGridProps) {
       <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-12">
         {/* Section Title */}
         <div data-reveal className="max-w-4xl mb-12 sm:mb-16">
-          <div className="mb-4">
-            <TelemetryBadge label="RESTRICTED // 8 STRATEGIC PRIVILEGES" status="classified" />
-          </div>
           <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-black uppercase text-white tracking-[0.01em] leading-[0.9] mb-6">
-            JOIN THE FUTURE <br />
-            <span className="text-[#FFCC00]">WHEN IT'S STILL CLASSIFIED.</span>
+            SEE THE NEXT ROBOTS <br />
+            <span className="text-[#FFCC00]">BEFORE ANYONE ELSE</span>
           </h2>
           <p className="font-sans text-sm sm:text-lg text-white/80 max-w-2xl font-normal leading-relaxed m-0">
-            Here is everything your subscription includes: 8 benefits, listed below, from 24/7 hangar access to launching in Poland.
+            Here’s what you get as a partner.
           </p>
         </div>
 
@@ -107,10 +103,10 @@ export function BenefitsGrid({ onRequestAccess }: BenefitsGridProps) {
         >
           <div className="flex flex-col gap-2 max-w-xl">
             <h3 className="font-sans text-xl sm:text-2xl font-bold uppercase text-white m-0">
-              ALLOCATION APERTURE IS STRICTLY LIMITED
+              PLACES ARE LIMITED
             </h3>
             <p className="font-sans text-xs sm:text-sm text-white/70 m-0">
-              Only approved partner entities, venture syndicates, and consumer robotics hardware teams gain access to the Warsaw hangar.
+              We work with a small group of partners, investors and robot makers. Want to be one of them?
             </p>
           </div>
 

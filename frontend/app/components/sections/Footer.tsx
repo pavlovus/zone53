@@ -45,7 +45,7 @@ export function Footer() {
               </span>
               <span className="sr-only"> (opens in new tab)</span>
             </a>
-            <span className="text-white/60">WARSAW HANGAR LABORATORY</span>
+            <span className="text-white/60">WARSAW ROBOT DESIGN LAB</span>
           </div>
 
           {/* Links Col 2: Action */}
@@ -58,7 +58,7 @@ export function Footer() {
               <span className="inline-block transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:scale-110" aria-hidden="true">
                 ▲
               </span>
-              <span>RETURN TO APEX</span>
+              <span>BACK TO TOP</span>
             </button>
           </div>
         </div>
@@ -81,7 +81,7 @@ export function Footer() {
               </span>
             </a>
           </div>
-          <div>WARSAW, POLAND // CONSUMER ROBOTICS & AR PROVING GROUNDS</div>
+          <div>WARSAW, POLAND // ROBOT DESIGN LAB</div>
         </div>
       </div>
     </footer>

@@ -1,6 +1,5 @@
 import React, { useRef, useState } from "react";
 import { duckSoundtrack, playMechanicalClick, playTelemetryPing } from "../../utils/audio";
-import { TelemetryBadge } from "../ui/TelemetryBadge";
 
 export function FacilityVideo() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -51,31 +50,8 @@ export function FacilityVideo() {
 
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
 
-  const sectors = [
-    {
-      title: "Autonomous Drone Flight Arena",
-      image: "/media/sector-drones.jpg",
-      desc: "Reinforced 8-meter high ceiling cages with optical motion tracking cameras for testing high-speed autonomous swarm flight algorithms.",
-    },
-    {
-      title: "Robotic Arm Testing Bays",
-      image: "/media/sector-robotic-arms.jpg",
-      desc: "Anchored concrete pads for high-torque robotic manipulators, teleoperation haptic rigs, and load testing, so the next generation of personal robots can be pushed to the limit.",
-    },
-    {
-      title: "Spatial Computing & AR Sandbox",
-      image: "/media/sector-ar-sandbox.jpg",
-      desc: "Physical obstacles, LiDAR mapping corridors, and dedicated mixed-reality visual calibration grids for headset tracking.",
-    },
-    {
-      title: "Rapid Prototyping\nBay",
-      image: "/media/sector-prototyping.jpg",
-      desc: "5-axis CNC mills, carbon fiber autoclaves, automated SMT pick-and-place for electronics prototypes, and custom silicon debugging. Built for one-off consumer robot prototypes, not production runs.",
-    },
-  ];
-
   return (
-    <section
+    <section data-hud="DEMO"
       id="facility-recon"
       className="relative py-20 sm:py-32 bg-black/50 border-b border-[#222222]"
       aria-label="Warsaw Hangar Reconnaissance"
@@ -83,15 +59,12 @@ export function FacilityVideo() {
       <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-12">
         {/* Section Header */}
         <div data-reveal className="mb-10 sm:mb-14">
-          <div className="mb-4">
-            <TelemetryBadge label="WARSAW HANGAR // CAM-01 LIVE" status="active" />
-          </div>
           <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-black uppercase text-white tracking-[0.01em] leading-[0.95] m-0">
-            SECRET DEMO <br />
-            <span className="text-[#FFCC00]">REVEALED.</span>
+            TAKE A LOOK <br />
+            <span className="text-[#FFCC00]">INSIDE</span>
           </h2>
           <p className="font-sans text-sm sm:text-lg text-white/80 max-w-2xl font-normal leading-relaxed mt-6 mb-0">
-            A proving ground for consumer robotics. Every bay here exists to move robots out of the lab and into everyday life.
+            Here’s a peek at what our teams are building right now. From the first sketch to a working prototype, it all happens right here in the hangar.
           </p>
         </div>
 
@@ -99,7 +72,7 @@ export function FacilityVideo() {
         <div
           id="facility-video-frame"
           data-reveal="scale"
-          className="relative w-full max-w-6xl mx-auto mb-16 sm:mb-20"
+          className="relative w-full max-w-6xl mx-auto"
         >
           <div className="relative bg-[#080808] border border-[#333333] chamfer-md overflow-hidden group">
             {/* Top Hairline Progress Bar */}
@@ -149,7 +122,7 @@ export function FacilityVideo() {
                     </svg>
                   </div>
                   <span className="font-mono text-xs font-bold text-white tracking-widest uppercase">
-                    CLICK TO RESUME VIDEO
+                    CLICK TO PLAY
                   </span>
                 </div>
               )}
@@ -163,7 +136,7 @@ export function FacilityVideo() {
                   onClick={togglePlay}
                   className="px-3 py-1 bg-black border border-[#333333] hover:border-[#FFCC00] text-xs font-mono text-white tracking-wider cursor-pointer transition-colors"
                 >
-                  {isPlaying ? "PAUSE [II]" : "PLAY [►]"}
+                  {isPlaying ? "PAUSE" : "PLAY"}
                 </button>
 
                 <button
@@ -171,7 +144,7 @@ export function FacilityVideo() {
                   onClick={toggleMute}
                   className="px-3 py-1 bg-black border border-[#333333] hover:border-[#FFCC00] text-xs font-mono text-white tracking-wider cursor-pointer transition-colors"
                 >
-                  {isMuted ? "UNMUTE AUDIO" : "MUTE AUDIO"}
+                  {isMuted ? "SOUND ON" : "SOUND OFF"}
                 </button>
 
                 <span className="hidden sm:inline font-mono text-[10px] sm:text-xs text-[#FFCC00] font-bold tracking-wider">
@@ -186,51 +159,6 @@ export function FacilityVideo() {
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Teaser title above the sectors */}
-        <p
-          data-reveal
-          className="font-mono text-xs sm:text-sm font-bold text-[#FFCC00] tracking-widest uppercase m-0 mb-4"
-        >
-          WILL BE REVEALED SOON...
-        </p>
-
-        {/* 4 Infrastructure Sectors Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-1 bg-[#222222] border border-[#222222]">
-          {sectors.map((sector, index) => (
-            <div
-              key={sector.title}
-              data-reveal
-              style={{ "--reveal-delay": `${index * 60}ms` } as React.CSSProperties}
-              className="cnc-card p-6 sm:p-8 pt-16 sm:pt-20 flex flex-col justify-end group overflow-hidden"
-            >
-              {/* Darkened background photo */}
-              <img
-                src={sector.image}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-65 transition-opacity duration-500 pointer-events-none"
-              />
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/65 to-black/55 pointer-events-none"
-                aria-hidden="true"
-              />
-
-              <span className="cnc-crosshair">+</span>
-              <div className="relative z-10">
-                <h3 className="font-sans text-xl sm:text-2xl font-bold text-white mb-3 uppercase leading-tight whitespace-pre-line group-hover:text-[#FFCC00] transition-colors">
-                  {sector.title}
-                </h3>
-
-                <p className="font-sans text-xs sm:text-sm text-[#D4D4D4] leading-relaxed font-normal">
-                  {sector.desc}
-                </p>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>

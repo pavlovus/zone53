@@ -54,8 +54,8 @@ export function Header({ onRequestAccess }: HeaderProps) {
             className={`inline-flex items-center gap-2 px-2.5 sm:px-3 py-1.5 bg-black/70 border ${
               audioState ? "border-[#FFCC00]/70 text-[#FFCC00]" : "border-[#333333] text-white/60 hover:text-white"
             } hover:border-[#FFCC00] text-[10px] font-mono tracking-widest transition-colors cursor-pointer select-none chamfer-sm`}
-            aria-label={audioState ? "Mute soundtrack and telemetry audio" : "Enable Epikor soundtrack and telemetry audio"}
-            title={audioState ? "Mute soundtrack and telemetry audio" : "Enable Epikor soundtrack and telemetry audio"}
+            aria-label={audioState ? "Turn the soundtrack off" : "Turn the soundtrack on"}
+            title={audioState ? "Turn the soundtrack off" : "Turn the soundtrack on"}
           >
             <span className={`eq-container ${audioState ? "is-active text-[#FFCC00]" : "text-white/40"}`} aria-hidden="true">
               <span className="eq-bar" />
@@ -63,7 +63,7 @@ export function Header({ onRequestAccess }: HeaderProps) {
               <span className="eq-bar" />
             </span>
             <span>
-              {audioState ? "AUDIO [ON]" : "AUDIO [OFF]"}
+              {audioState ? "SOUND ON" : "SOUND OFF"}
             </span>
           </button>
 

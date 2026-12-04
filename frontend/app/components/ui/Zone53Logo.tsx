@@ -54,3 +54,24 @@ export function Zone53Logo({
     </svg>
   );
 }
+
+/**
+ * Just the "53" of the wordmark, sized to sit inline with display text (the Druk
+ * subset has no digits). The viewBox crops the shared wordmark paths to 5 and 3.
+ */
+export function Numeral53({ className = "", title }: { className?: string; title?: string }) {
+  return (
+    <svg
+      className={`numeral-53 inline-block ${className}`}
+      viewBox="1276 0 588 590"
+      role={title ? "img" : undefined}
+      aria-label={title}
+      aria-hidden={title ? undefined : true}
+      focusable="false"
+    >
+      <g fill="currentColor">
+        <Zone53Paths />
+      </g>
+    </svg>
+  );
+}

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Numeral53 } from "../ui/Zone53Logo";
 
 export function CautionRibbons() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -35,15 +36,21 @@ export function CautionRibbons() {
     return () => observer.disconnect();
   }, []);
 
-  // Each ribbon repeats phrase 15 times to ensure continuous coverage on ultra-wide 4K/5K displays
-  const ribbonsData = [
-    { r: "0", text: Array(15).fill("UNRELEASED CONSUMER ROBOTS").join(" // ") },
-    { r: "1", text: Array(15).fill("CLOSED EVENTS").join(" // ") },
-    { r: "2", text: Array(15).fill("WORLDWIDE NETWORK").join(" // ") },
+  // Each ribbon repeats its phrase 15 times to ensure continuous coverage on ultra-wide 4K/5K displays.
+  // "53" is drawn with the wordmark's own numerals (the display font subset has no digits).
+  const only53 = (
+    <>
+      ONLY <Numeral53 /> PEOPLE CAN JOIN
+    </>
+  );
+  const ribbonsData: { r: string; phrase: React.ReactNode; label: string }[] = [
+    { r: "0", phrase: "ROBOTS WITH CHARACTER", label: "Robots with character" },
+    { r: "1", phrase: only53, label: "Only 53 people can join" },
+    { r: "2", phrase: "ROBOTS ARE ART", label: "Robots are art" },
   ];
 
   return (
-    <section
+    <section data-hud="MANIFESTO"
       ref={sectionRef}
       className="ribbon-stage relative py-24 sm:py-44 bg-black/50"
       aria-label="Caution Ribbons"
@@ -58,7 +65,15 @@ export function CautionRibbons() {
             }`}
           >
             <div className="flex items-center justify-center sm:justify-start whitespace-nowrap overflow-hidden font-display text-4xl md:text-6xl lg:text-7xl font-black uppercase tracking-[0.02em] text-black">
-              <span className="inline-block px-4">{item.text}</span>
+              <span className="sr-only">{item.label}</span>
+              <span className="inline-block px-4" aria-hidden="true">
+                {Array.from({ length: 15 }, (_, i) => (
+                  <React.Fragment key={i}>
+                    {i > 0 && " // "}
+                    {item.phrase}
+                  </React.Fragment>
+                ))}
+              </span>
             </div>
           </div>
         ))}

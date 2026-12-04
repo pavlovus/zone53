@@ -1,21 +1,17 @@
 import React from "react";
-import { TelemetryBadge } from "../ui/TelemetryBadge";
 
 export function EpikorEcosystem() {
   return (
-    <section className="relative py-20 sm:py-32 bg-black/50 border-b border-[#222222]">
+    <section data-hud="EPIKOR" className="relative py-20 sm:py-32 bg-black/50 border-b border-[#222222]">
       <div className="max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-12">
         {/* Narrative Banner with Epikor Badge */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-x-8 gap-y-6 items-stretch">
-          <div data-reveal className="lg:col-span-12">
-            <TelemetryBadge label="HARDWARE LAB // EPIKOR FOUNDRY" status="active" />
-          </div>
 
           {/* Title row: the Epikor block stretches to exactly the title's height */}
           <div data-reveal className="lg:col-span-8">
             <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-black uppercase text-white tracking-[0.01em] leading-[0.9] m-0">
-              THE HARDWARE PROVING GROUNDS <br />
-              <span className="text-[#FFCC00]">POWERED BY EPIKOR.</span>
+              ROBOTICS DESIGN LAB <br />
+              <span className="text-[#FFCC00]">POWERED BY EPIKOR</span>
             </h2>
           </div>
 
@@ -47,7 +43,7 @@ export function EpikorEcosystem() {
 
           <div data-reveal className="lg:col-span-8">
             <p className="font-sans text-sm sm:text-base md:text-lg text-white/80 max-w-2xl font-normal leading-relaxed m-0">
-              Zone 53 is the secret hardware lab and permanent physical proving ground of{" "}
+              Zone 53 is the robot design lab and home base of{" "}
               <a
                 href="https://epikor.eu/"
                 target="_blank"
@@ -57,7 +53,7 @@ export function EpikorEcosystem() {
                 Epikor
                 <span className="sr-only"> (opens in new tab)</span>
               </a>
-              . Built to give Europe a chance to lead the consumer robotics market and move it forward.
+              . Tools, people and art, all under one roof, helping Europe lead the way with robots people love.
             </p>
           </div>
         </div>

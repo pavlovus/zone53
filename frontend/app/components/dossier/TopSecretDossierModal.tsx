@@ -219,23 +219,23 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
   // Strict input validation
   const validateInputs = () => {
     if (!formData.name.trim()) {
-      setErrorMessage("NAME IS REQUIRED");
+      setErrorMessage("Please enter your name");
       sndClick(600);
       return false;
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
-      setErrorMessage("VALID EMAIL REQUIRED // SPECIFY DOMAIN (e.g. name@domain.com)");
+      setErrorMessage("Please enter a valid email, like name@company.com");
       sndClick(600);
       return false;
     }
     if (formData.phone.trim().length < 6) {
-      setErrorMessage("PHONE MUST BE AT LEAST 6 CHARACTERS");
+      setErrorMessage("That phone number looks too short");
       sndClick(600);
       return false;
     }
     if (!formData.investment_amount.trim()) {
-      setErrorMessage("PLANNED MONTHLY INVESTMENT IS REQUIRED");
+      setErrorMessage("Please choose a monthly amount: €500, €1,000 or €2,000");
       sndClick(600);
       return false;
     }
@@ -348,17 +348,17 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
           sndChord();
         }, 300);
       } else {
-        setErrorMessage(data.error ? `TRANSMISSION ERROR: ${data.error}` : "COMMUNICATION FAILURE: PLEASE RETRY");
+        setErrorMessage(data.error ? `Something went wrong: ${data.error}` : "Something went wrong. Please try again.");
         setStep("fill");
       }
     } catch {
-      setErrorMessage("NETWORK UNREACHABLE // CHECK CONNECTION & RETRY");
+      setErrorMessage("No connection. Please check your internet and try again.");
       setStep("fill");
     }
   };
 
   const handleCopyReceipt = () => {
-    const text = `ZONE 53 DOSSIER TRANSMISSION RECEIPT\nCALLSIGN: ${formData.name}\nINVESTMENT: [${formData.investment_amount}]\nTELEMETRY TIME: ${formattedTime}\nSTATUS: DISPATCHED // ENCRYPTED\nFACILITY: EPIKOR WARSAW PROVING GROUNDS`;
+    const text = `ZONE 53 APPLICATION\nName: ${formData.name}\nMonthly investment: ${formData.investment_amount}\nSent: ${formattedTime}\nStatus: Sent to the Zone 53 team`;
     navigator.clipboard?.writeText(text);
     setCopiedReceipt(true);
     sndPing(true);
@@ -398,7 +398,7 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
               id="dossier-modal-title"
               className="font-mono text-xs sm:text-sm font-bold tracking-widest text-[#FFCC00] truncate"
             >
-              RESTRICTED // EYES ONLY
+              ZONE 53 // APPLICATION
             </span>
           </div>
 
@@ -423,7 +423,7 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                 handleClose();
               }}
               className="font-mono text-[10px] sm:text-xs text-white/60 hover:text-[#FFCC00] active:scale-95 px-2 py-1 bg-black/60 border border-white/20 hover:border-[#FFCC00] cursor-pointer relative z-20 transition-all"
-              aria-label="Close Dossier"
+              aria-label="Close"
             >
               [CLOSE ESC]
             </button>
@@ -440,14 +440,14 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
         {/* Clearance Index Meter */}
         <div className="bg-black/90 border-b border-[#222222] px-4 sm:px-6 py-2 flex items-center justify-between font-mono text-[11px] flex-shrink-0 cascade-in cascade-delay-2">
           <div className="flex items-center gap-2">
-            <span className="text-white/50">CLEARANCE INDEX:</span>
+            <span className="text-white/50">PROGRESS:</span>
             <span className="text-[#FFCC00] font-bold">[{progress}%]</span>
             <div
               role="progressbar"
               aria-valuenow={progress}
               aria-valuemin={0}
               aria-valuemax={100}
-              aria-label="Clearance Index Progress"
+              aria-label="Form progress"
               className="w-28 sm:w-40 h-1.5 bg-[#1C1C1C] border border-[#333333] relative overflow-hidden"
             >
               <div
@@ -481,13 +481,13 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                       className="font-mono text-[10px] text-[#FFCC00] tracking-[0.2em] uppercase m-0 mb-1.5"
                       aria-hidden="true"
                     >
-                      DOSSIER // FILE #Z53-2026-X
+                      WARSAW // ROBOTICS DESIGN LAB
                     </p>
                     <h2 className="font-display text-xl sm:text-2xl font-black uppercase text-white tracking-[0.01em] m-0">
-                      CLEARANCE APPLICATION
+                      APPLY TO JOIN
                     </h2>
                     <p id="dossier-modal-desc" className="font-sans text-xs text-white/60 mt-1 m-0">
-                      Direct application for partners, sponsors, and Warsaw hangar access.
+                      Tell us a little about you, and we’ll get back to you.
                     </p>
                   </div>
 
@@ -496,9 +496,9 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                     aria-hidden="true"
                     className="shrink-0 mt-1 rotate-[-4deg] border-2 border-[#FFCC00] px-2 py-1 font-mono text-[10px] sm:text-xs font-bold leading-tight tracking-widest text-center text-[#FFCC00] uppercase select-none"
                   >
-                    PENDING
+                    ONLY 53
                     <br />
-                    AUTHORIZATION
+                    SEATS
                   </div>
                 </div>
 
@@ -508,10 +508,10 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                   className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-[#222222] border border-[#222222] font-mono text-[10px] uppercase tracking-wider select-none"
                 >
                   {[
-                    ["File No.", "Z53-2026-X"],
-                    ["Classification", "Top Secret"],
-                    ["Origin", "Warsaw Hangar"],
-                    ["Distribution", "Eyes Only"],
+                    ["Lab", "Zone 53"],
+                    ["Where", "Warsaw"],
+                    ["Seats", "53"],
+                    ["Run by", "Epikor"],
                   ].map(([label, value]) => (
                     <div key={label} className="bg-[#0A0A0A] px-2.5 py-1.5 flex flex-col gap-0.5">
                       <span className="text-white/50">{label}</span>
@@ -524,7 +524,7 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
               {/* SECTION I: CONTACT */}
               <div className="flex flex-col gap-3 cascade-in cascade-delay-4">
                 <div className="font-mono text-xs text-[#FFCC00] font-bold tracking-wider flex items-center gap-3">
-                  <span>PART I // APPLICANT IDENTITY</span>
+                  <span>ABOUT YOU</span>
                   <span className="flex-1 h-px bg-[#222222]" aria-hidden="true" />
                   <span className="text-white/25 font-normal tracking-normal select-none" aria-hidden="true">
                     ████████ ███
@@ -638,33 +638,51 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
               {/* SECTION II: CAPITAL ALLOCATION & BRIEF */}
               <div className="flex flex-col gap-3 pt-3 border-t border-[#222222] cascade-in cascade-delay-5">
                 <div className="font-mono text-xs text-[#FFCC00] font-bold tracking-wider flex items-center gap-3">
-                  <span>PART II // CAPITAL ALLOCATION & BRIEF</span>
+                  <span>YOUR PLANS</span>
                   <span className="flex-1 h-px bg-[#222222]" aria-hidden="true" />
                   <span className="text-white/25 font-normal tracking-normal select-none" aria-hidden="true">
                     ██████ ████
                   </span>
                 </div>
 
-                {/* Investment Amount Input */}
-                <div className="flex flex-col gap-1">
-                  <label
-                    htmlFor="z53-investment"
-                    className="font-mono text-[11px] text-white/70 uppercase tracking-wider"
-                  >
-                    Planned Monthly Investment *
-                  </label>
-                  <input
-                    id="z53-investment"
-                    name="investment_amount"
-                    type="text"
-                    required
-                    maxLength={100}
-                    value={formData.investment_amount}
-                    onChange={handleChange}
-                    placeholder="e.g. $2000/month"
-                    className="h-11 px-3 bg-black border border-[#333333] hover:border-[#666666] hover:bg-[#0A0A0A] focus:border-[#FFCC00] focus:bg-black focus:shadow-[0_0_10px_rgba(255,204,0,0.25)] text-white font-mono text-xs outline-none transition-all cursor-text"
-                  />
-                </div>
+                {/* Monthly investment: one of three fixed amounts */}
+                <fieldset className="flex flex-col gap-2 m-0 p-0 border-0 min-w-0">
+                  <legend className="font-mono text-[11px] text-white/70 uppercase tracking-wider mb-1 p-0">
+                    How much would you like to invest per month? *
+                  </legend>
+                  <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                    {[
+                      { value: "€500 / month", amount: "€500" },
+                      { value: "€1,000 / month", amount: "€1,000" },
+                      { value: "€2,000 / month", amount: "€2,000" },
+                    ].map((opt) => {
+                      const checked = formData.investment_amount === opt.value;
+                      return (
+                        <label
+                          key={opt.value}
+                          className={`relative flex flex-col items-center justify-center gap-0.5 h-16 px-2 border cursor-pointer transition-all select-none has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#FFCC00] ${
+                            checked
+                              ? "bg-[#FFCC00] border-[#FFCC00] text-black shadow-[0_0_14px_rgba(255,204,0,0.35)]"
+                              : "bg-black border-[#333333] text-white hover:border-[#FFCC00]/60 hover:bg-[#0A0A0A]"
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="investment_amount"
+                            value={opt.value}
+                            checked={checked}
+                            onChange={handleChange}
+                            className="sr-only"
+                          />
+                          <span className="font-sans text-base sm:text-lg font-bold leading-none">{opt.amount}</span>
+                          <span className={`font-mono text-[10px] tracking-wider uppercase ${checked ? "text-black/70" : "text-white/50"}`}>
+                            per month
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
 
                 {/* Brief Project Notes */}
                 <div className="flex flex-col gap-1 mt-1 cascade-in cascade-delay-6">
@@ -673,7 +691,7 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                       htmlFor="z53-comment"
                       className="font-mono text-[11px] text-white/70 uppercase tracking-wider"
                     >
-                      Project Brief / Notes
+                      Anything else? (optional)
                     </label>
                     <span className="font-mono text-[10px] text-white/40">
                       {formData.comment.length}/500
@@ -686,7 +704,7 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                     maxLength={500}
                     value={formData.comment}
                     onChange={handleChange}
-                    placeholder="Briefly describe your consumer robotics goals, product needs, or timeline..."
+                    placeholder="Tell us about the robot you’d like to make, your goals or your timeline..."
                     className="p-3 bg-black border border-[#333333] hover:border-[#666666] hover:bg-[#0A0A0A] focus:border-[#FFCC00] focus:bg-black focus:shadow-[0_0_10px_rgba(255,204,0,0.25)] text-white font-mono text-xs outline-none transition-all resize-none cursor-text"
                   />
                 </div>
@@ -699,7 +717,7 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                   type="submit"
                   className="group w-full px-6 sm:px-8 h-11 bg-[#FFCC00] hover:bg-[#E5B800] active:scale-[0.98] text-black font-mono font-bold text-xs tracking-widest uppercase chamfer-btn transition-transform cursor-pointer inline-flex items-center justify-center gap-2"
                 >
-                  <span>BIOMETRIC SEAL</span>
+                  <span>CONTINUE</span>
                   <span className="inline-block transition-transform duration-200 group-hover:translate-x-1 group-hover:scale-110" aria-hidden="true">
                     ➔
                   </span>
@@ -711,7 +729,7 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                 aria-hidden="true"
                 className="m-0 font-mono text-[9px] sm:text-[10px] text-white/50 tracking-widest uppercase text-center select-none cascade-in cascade-delay-7"
               >
-                PAGE 1 OF 1 // PROPERTY OF ZONE 53 · EPIKOR // UNAUTHORIZED DISCLOSURE IS PROHIBITED
+                THANKS FOR YOUR INTEREST IN ZONE 53
               </p>
             </form>
           )}
@@ -733,8 +751,8 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                 id="dossier-biometric-sensor"
                 role="button"
                 tabIndex={0}
-                aria-label="Biometric Authorization Sensor"
-                aria-description="Click or hold Space or Enter to seal and transmit dossier"
+                aria-label="Fingerprint button: send your application"
+                aria-description="Click, or hold Space or Enter, to send your application"
                 onClick={triggerAutoSeal}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -752,7 +770,7 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                     ? "border-[#FFCC00] shadow-[0_0_30px_rgba(255,204,0,0.4)] scale-105"
                     : "border-[#444444] hover:border-[#FFCC00]/60 active:scale-[0.98]"
                   }`}
-                title="Click or hold to authorize"
+                title="Click or hold to send"
               >
                 {/* Hardware-accelerated laser line scan */}
                 {biometricHolding && <div className="laser-line" />}
@@ -778,7 +796,7 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                   aria-valuenow={biometricProgress}
                   aria-valuemin={0}
                   aria-valuemax={100}
-                  aria-label="Biometric Authorization Progress"
+                  aria-label="Sending progress"
                   className="absolute bottom-2 left-3 right-3 h-1.5 bg-[#222222] overflow-hidden"
                 >
                   <div
@@ -790,8 +808,8 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
 
               <div className="font-mono text-xs text-white/70 tracking-widest uppercase cascade-in cascade-delay-3">
                 {biometricHolding
-                  ? `ENCRYPTING SIGNATURE... [${biometricProgress}%]`
-                  : "CLICK OR HOLD SCANNER TO TRANSMIT"}
+                  ? `SENDING... [${biometricProgress}%]`
+                  : "CLICK OR HOLD THE FINGERPRINT TO SEND"}
               </div>
 
               <div className="flex flex-col sm:flex-row items-center gap-4 mt-2 cascade-in cascade-delay-4">
@@ -800,7 +818,7 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                   onClick={triggerAutoSeal}
                   className="group px-8 h-11 bg-[#FFCC00] hover:bg-[#E5B800] active:scale-[0.98] text-black font-mono font-bold text-xs tracking-widest uppercase chamfer-btn transition-all cursor-pointer inline-flex items-center gap-2"
                 >
-                  <span>SEAL & TRANSMIT</span>
+                  <span>SEND APPLICATION</span>
                   <span className="inline-block transition-transform duration-200 group-hover:translate-x-1 group-hover:scale-110" aria-hidden="true">
                     ➔
                   </span>
@@ -826,13 +844,13 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
               <div className="w-16 h-16 border-2 border-[#FFCC00] border-t-transparent animate-spin chamfer-sm cascade-in cascade-delay-1" />
               <div className="flex flex-col gap-2 cascade-in cascade-delay-2">
                 <span className="font-mono text-xs text-[#FFCC00] tracking-widest uppercase animate-pulse">
-                  ENCRYPTING DOSSIER PACKET...
+                  SENDING...
                 </span>
                 <h3 className="font-display text-2xl font-black uppercase tracking-[0.01em] text-white m-0">
-                  DISPATCHING TO PRIVATE COMMAND
+                  SENDING YOUR APPLICATION
                 </h3>
                 <span className="font-mono text-[11px] text-white/40 tracking-wider">
-                  TELEGRAM SATELLITE RELAY // WARSAW HANGAR
+                  TO THE ZONE 53 TEAM IN WARSAW
                 </span>
               </div>
             </div>
@@ -846,22 +864,22 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                 className={`border-4 border-[#FFCC00] bg-[#FFCC00]/10 text-[#FFCC00] px-6 sm:px-8 py-3 font-display text-2xl sm:text-4xl font-black uppercase tracking-tight shadow-[0_0_30px_rgba(255,204,0,0.3)] cascade-in cascade-delay-1 ${stampActive ? "stamp-active" : ""
                   }`}
               >
-                [ACCESS AUTHORIZED // DISPATCHED]
+                [APPLICATION SENT]
               </div>
 
               <div className="max-w-md flex flex-col gap-2 cascade-in cascade-delay-2">
                 <h3 className="font-sans text-xl sm:text-2xl font-bold uppercase text-white m-0 break-words line-clamp-2">
-                  Dossier Received, {formData.name}
+                  Thanks, {formData.name}!
                 </h3>
                 <p className="font-sans text-xs sm:text-sm text-white/70 leading-relaxed m-0">
-                  Your top-secret clearance application has been encrypted and transmitted directly to the executive founders at Epikor.
+                  Your application is on its way to the founders at Epikor.
                 </p>
               </div>
 
               {/* Receipt Details Box with truncation protection */}
               <div className="w-full max-w-md bg-black border border-[#222222] p-4 font-mono text-[11px] text-left text-white/70 flex flex-col gap-2.5 chamfer-sm overflow-hidden cascade-in cascade-delay-3">
                 <div className="flex justify-between items-center border-b border-white/10 pb-1.5 gap-2">
-                  <span className="text-white/40 flex-shrink-0">CALLSIGN:</span>
+                  <span className="text-white/40 flex-shrink-0">NAME:</span>
                   <span
                     className="text-white font-bold truncate max-w-[200px] sm:max-w-[280px]"
                     title={formData.name}
@@ -870,7 +888,7 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                   </span>
                 </div>
                 <div className="flex justify-between items-center border-b border-white/10 pb-1.5 gap-2">
-                  <span className="text-white/40 flex-shrink-0">INVESTMENT:</span>
+                  <span className="text-white/40 flex-shrink-0">MONTHLY:</span>
                   <span
                     className="text-[#FFCC00] font-bold truncate max-w-[200px]"
                     title={formData.investment_amount}
@@ -879,16 +897,16 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                   </span>
                 </div>
                 <div className="flex justify-between items-center border-b border-white/10 pb-1.5 gap-2">
-                  <span className="text-white/40 flex-shrink-0">TELEMETRY TIME:</span>
+                  <span className="text-white/40 flex-shrink-0">SENT:</span>
                   <span className="truncate text-white/80">{formattedTime}</span>
                 </div>
                 <div className="flex justify-between items-center border-b border-white/10 pb-1.5 gap-2">
-                  <span className="text-white/40 flex-shrink-0">ENCRYPTION:</span>
-                  <span className="text-[#FFCC00] font-bold">SHA-256 // RELAY OK</span>
+                  <span className="text-white/40 flex-shrink-0">TO:</span>
+                  <span className="text-[#FFCC00] font-bold">ZONE 53 TEAM</span>
                 </div>
                 <div className="flex justify-between items-center gap-2 pt-0.5">
                   <span className="text-white/40 flex-shrink-0">STATUS:</span>
-                  <span className="text-green-400 font-bold">DISPATCHED TO FOUNDERS</span>
+                  <span className="text-green-400 font-bold">SENT</span>
                 </div>
               </div>
 
@@ -899,12 +917,12 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                   onClick={handleCopyReceipt}
                   className="px-4 py-2 bg-black border border-[#444444] hover:border-[#FFCC00] active:scale-95 text-xs font-mono text-white/80 hover:text-[#FFCC00] tracking-wider uppercase transition-all cursor-pointer"
                 >
-                  {copiedReceipt ? "✓ TELEMETRY COPIED" : "[COPY DISPATCH TELEMETRY]"}
+                  {copiedReceipt ? "✓ COPIED" : "[COPY DETAILS]"}
                 </button>
               </div>
 
               <p className="font-mono text-xs text-[#FFCC00] tracking-wider m-0 cascade-in cascade-delay-4">
-                We will contact you personally via your provided channel.
+                We’ll get back to you personally, using the contact details you gave us.
               </p>
 
               <button
@@ -913,7 +931,7 @@ export function TopSecretDossierModal({ isOpen, onClose }: TopSecretDossierModal
                 onClick={handleClose}
                 className="mt-2 px-8 h-11 bg-white text-black font-mono font-bold text-xs tracking-widest uppercase hover:bg-[#FFCC00] active:scale-[0.98] transition-all chamfer-btn cursor-pointer cascade-in cascade-delay-4"
               >
-                DISMISS [ESC]
+                CLOSE [ESC]
               </button>
             </div>
           )}
