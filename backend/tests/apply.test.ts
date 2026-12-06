@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import request from "supertest";
+import http from "node:http";
 import { app } from "../src/app.js";
 
 describe("POST /api/apply", () => {
@@ -124,6 +125,64 @@ describe("POST /api/apply", () => {
       .send({ ...valid, hp_field: "bot" });
 
     expect(res.status).toBe(200);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  // Proxies may forward uploads chunked, with no Content-Length.
+  const postChunked = (parts: string[], boundary: string) =>
+    new Promise<{ status: number; body: any }>((resolve, reject) => {
+      const server = app.listen(0, () => {
+        const { port } = server.address() as import("node:net").AddressInfo;
+        const r = http.request(
+          {
+            port,
+            method: "POST",
+            path: "/api/apply",
+            headers: { "content-type": `multipart/form-data; boundary=${boundary}`, "transfer-encoding": "chunked" },
+          },
+          (res) => {
+            let data = "";
+            res.on("data", (c) => (data += c));
+            res.on("end", () => {
+              server.close();
+              resolve({ status: res.statusCode || 0, body: JSON.parse(data) });
+            });
+          }
+        );
+        r.on("error", (e) => {
+          server.close();
+          reject(e);
+        });
+        for (const p of parts) r.write(p);
+        r.end();
+      });
+    });
+
+  it("accepts a multipart application sent chunked, with no Content-Length", async () => {
+    const fetchMock = okFetch();
+    vi.stubGlobal("fetch", fetchMock);
+    const b = "----zone53test";
+    const field = (k: string, v: string) => `--${b}\r\nContent-Disposition: form-data; name="${k}"\r\n\r\n${v}\r\n`;
+    const parts = Object.entries(valid).map(([k, v]) => field(k, v)).concat(`--${b}--\r\n`);
+
+    const res = await postChunked(parts, b);
+
+    expect(res.status).toBe(200);
+    expect(res.body.ok).toBe(true);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("rejects a chunked upload that grows past the size limit", async () => {
+    const fetchMock = okFetch();
+    vi.stubGlobal("fetch", fetchMock);
+    const b = "----zone53big";
+    const head = `--${b}\r\nContent-Disposition: form-data; name="file"; filename="big.pdf"\r\nContent-Type: application/pdf\r\n\r\n`;
+    const chunk = "x".repeat(1024 * 1024);
+    const parts = [head, ...Array.from({ length: 11 }, () => chunk), `\r\n--${b}--\r\n`];
+
+    const res = await postChunked(parts, b);
+
+    expect(res.status).toBe(413);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });

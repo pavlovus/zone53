@@ -1,5 +1,5 @@
 import { Router, type Request } from "express";
-import { Readable } from "node:stream";
+import { Readable, Transform } from "node:stream";
 import { designerSchema, MAX_FILE_BYTES, ALLOWED_FILE_EXT } from "../schemas/designer.schema.js";
 import { isHoneypotTriggered } from "../schemas/lead.schema.js";
 import {
@@ -32,21 +32,40 @@ async function readApplication(req: Request): Promise<Parsed> {
   }
 
   if (type.includes("multipart/form-data")) {
+    // Turn away a body that says up front it is too big. Proxies may forward
+    // it chunked with no length at all, so also count the bytes as they come.
     const length = Number(req.headers["content-length"]);
-    if (!Number.isFinite(length) || length <= 0) throw new HttpError(411, "length_required");
-    if (length > MAX_BODY_BYTES) throw new HttpError(413, "payload_too_large");
+    if (Number.isFinite(length) && length > MAX_BODY_BYTES) throw new HttpError(413, "payload_too_large");
+    let seen = 0;
+    let tooBig = false;
+    const limited = new Transform({
+      transform(chunk: Buffer, _enc, done) {
+        seen += chunk.length;
+        if (seen > MAX_BODY_BYTES) {
+          tooBig = true;
+          done(new Error("payload_too_large"));
+        } else done(null, chunk);
+      },
+    });
+    req.on("error", (err) => limited.destroy(err));
+    req.pipe(limited);
 
     // Node's built-in fetch Request parses multipart bodies; no extra dependency needed.
     const webReq = new Request("http://localhost/api/apply", {
       method: "POST",
       headers: { "content-type": req.headers["content-type"] as string },
-      body: Readable.toWeb(req) as ReadableStream,
+      body: Readable.toWeb(limited) as ReadableStream,
       duplex: "half",
     } as RequestInit);
     let form: FormData;
     try {
       form = await webReq.formData();
     } catch {
+      if (tooBig) {
+        req.unpipe(limited);
+        req.resume(); // drain the rest so the reply can go out
+        throw new HttpError(413, "payload_too_large");
+      }
       throw new HttpError(400, "invalid_form_data");
     }
 
