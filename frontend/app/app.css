@@ -1015,3 +1015,282 @@ body {
   [data-reveal].revealed .seat-number,
   .seat::after { animation: none !important; }
 }
+
+/* ==========================================================================
+   ONE-PAGE (minimal): buttons, seats graph, contact popover, apply form
+   ========================================================================== */
+.btn-solid,
+.btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 28px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+  cursor: var(--z53-cursor-active, pointer);
+}
+.btn-solid { background: #FFCC00; color: #000; border: 1px solid #FFCC00; }
+.btn-solid:hover { background: #fff; border-color: #fff; }
+.btn-solid:disabled { opacity: 0.5; pointer-events: none; }
+.btn-line { padding: 0 24px; background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
+.btn-line:hover,
+.btn-line[aria-expanded="true"] { border-color: #FFCC00; color: #FFCC00; }
+.btn-solid:focus-visible,
+.btn-line:focus-visible { outline: 1px solid #FFCC00; outline-offset: 3px; }
+
+.seats-mini {
+  display: grid;
+  grid-template-columns: repeat(18, 8px);
+  gap: 5px 4px;
+}
+.seat-mini {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  rotate: 45deg;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  animation: seatMiniIn 0.5s both;
+  animation-delay: calc(500ms + var(--i, 0) * 18ms);
+}
+.seat-mini.is-taken { background: #FFCC00; border-color: #FFCC00; box-shadow: 0 0 10px rgba(255, 204, 0, 0.55); }
+.seat-mini.static-key { animation: none; }
+@keyframes seatMiniIn {
+  from { opacity: 0; scale: 0.2; }
+  to { opacity: 1; scale: 1; }
+}
+
+.hero-in { animation: heroIn 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes heroIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.contact-pop { animation: popIn 0.18s ease-out both; }
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+.apply-fade { animation: fadeIn 0.25s ease-out both; }
+.apply-rise { animation: riseIn 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+.stage-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+  cursor: var(--z53-cursor-active, pointer);
+}
+.stage-tile:hover { border-color: rgba(255, 255, 255, 0.45); color: #fff; }
+.stage-tile.is-on { border-color: #FFCC00; color: #000; background: #FFCC00; }
+.stage-tile:has(input:focus-visible) { outline: 1px solid #FFCC00; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .seat-mini, .hero-in, .contact-pop, .apply-fade, .apply-rise { animation: none; }
+}
+/* Form fields show focus with their yellow underline, not a box. */
+.apply-rise input:focus-visible,
+.apply-rise textarea:focus-visible { outline: none; }
+
+/* ---------- Hero title + Apply ---------- */
+.hero-title {
+  max-width: 40rem;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: #fff;
+}
+/* Two colours only: a grey lead-in, then the statement in white. */
+.hero-title-lead { display: block; color: rgba(255, 255, 255, 0.5); }
+.hero-title-main { display: block; color: #fff; }
+.hero-53 { color: inherit; }
+
+/* Apply: a thin yellow frame on a faint yellow tint, marked out by corner
+   ticks. On hover (.is-on, set by ApplyButton) an even dot grid sweeps across
+   and settles into a solid yellow fill; on leave the dots shrink away. */
+.btn-apply {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 38px;
+  background-color: rgba(255, 204, 0, 0.06);
+  color: #FFCC00;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700; /* the font ships 300 / 400 / 700 */
+  letter-spacing: -0.01em;
+  border: 1px solid rgba(255, 204, 0, 0.45);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: color 0.3s, border-color 0.3s, box-shadow 0.4s;
+  cursor: var(--z53-cursor-active, pointer);
+}
+.btn-apply::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: #FFCC00;
+  opacity: 0;
+  transition: opacity 0.18s ease-out;
+}
+.btn-apply-dots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.btn-apply-label { position: relative; transition: color 0.2s; }
+.btn-apply.is-on {
+  border-color: #FFCC00;
+  box-shadow: 0 0 32px rgba(255, 204, 0, 0.28);
+}
+/* The fill and the black label arrive as the swarm lands. */
+.btn-apply.is-on::before { opacity: 1; transition: opacity 0.16s ease-out 0.3s; }
+.btn-apply.is-on .btn-apply-label { color: #000; transition: color 0.16s 0.28s; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-apply.is-on::before, .btn-apply.is-on .btn-apply-label { transition-delay: 0s; }
+}
+.btn-apply:active { transform: translateY(1px); }
+.btn-apply:focus-visible { outline: 1px solid #fff; outline-offset: 5px; }
+.btn-apply-corner {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-color: #FFCC00;
+  border-style: solid;
+  transition: transform 0.3s;
+}
+.btn-apply-corner.tl { top: -4px; left: -4px; border-width: 1px 0 0 1px; }
+.btn-apply-corner.br { bottom: -4px; right: -4px; border-width: 0 1px 1px 0; }
+.btn-apply.is-on .btn-apply-corner.tl { transform: translate(-2px, -2px); }
+.btn-apply.is-on .btn-apply-corner.br { transform: translate(2px, 2px); }
+@media (prefers-reduced-motion: reduce) {
+  .btn-apply::before { transition: none; }
+}
+
+
+/* ---------- Custom cursor (mouse / trackpad only; see Cursor.tsx) ---------- */
+html.has-cursor,
+html.has-cursor * { cursor: none !important; }
+html.has-cursor input:not([type="radio"]):not([type="checkbox"]),
+html.has-cursor textarea { cursor: text !important; }
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  will-change: transform;
+  /* Inverts against what's underneath: white on the black page, black on light buttons. */
+  mix-blend-mode: difference;
+}
+html[data-cursor-shown] .cursor-dot,
+html[data-cursor-shown] .cursor-ring { opacity: 1; }
+html[data-cursor="text"] .cursor-dot,
+html[data-cursor="text"] .cursor-ring { opacity: 0; }
+
+.cursor-dot span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  background: #fff;
+  rotate: 45deg;
+  transition: scale 0.2s, background-color 0.2s;
+}
+.cursor-ring span {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  rotate: 45deg;
+  transition: width 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), height 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    margin 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s, scale 0.15s;
+}
+/* Over something clickable: the ring opens up and brightens, the dot steps aside. */
+html[data-cursor="link"] .cursor-ring span {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-color: rgba(255, 255, 255, 0.95);
+}
+html[data-cursor="link"] .cursor-dot span { scale: 0; }
+html[data-cursor-down] .cursor-ring span { scale: 0.8; }
+html[data-cursor-down] .cursor-dot span { scale: 1.6; }
+
+/* Dark halo behind the centred copy, so ideas drifting past never fight the text. */
+.hero-halo {
+  background: radial-gradient(ellipse 34% 26% at 50% 50%, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+}
+@media (max-width: 767px) {
+  .hero-halo { background: radial-gradient(ellipse 70% 24% at 50% 50%, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.5) 60%, transparent 100%); }
+}
+
+/* Application form: attach-a-file control. */
+.file-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: var(--z53-cursor-active, pointer);
+  transition: border-color 0.2s, color 0.2s;
+}
+.file-pick:hover { border-color: #FFCC00; color: #FFCC00; }
+#apply-file:focus-visible + .file-pick { outline: 1px solid #FFCC00; outline-offset: 3px; }
+
+/* Manifesto: a quiet line under the Apply button. */
+.manifesto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.manifesto-row {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 14px;
+}
+.manifesto-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+}
+.manifesto-text {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: -0.005em;
+  color: rgba(255, 255, 255, 0.72);
+}

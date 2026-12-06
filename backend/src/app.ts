@@ -4,6 +4,7 @@ import helmet from "helmet";
 import { env } from "./config/env.js";
 import { healthRouter } from "./routes/health.route.js";
 import { leadRouter } from "./routes/lead.route.js";
+import { applyRouter } from "./routes/apply.route.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 
 export const app = express();
@@ -46,6 +47,7 @@ app.use(express.json({ limit: "10kb" }));
 // Route handlers
 app.use(healthRouter);
 app.use(leadRouter);
+app.use(applyRouter);
 
 // Central error handler
 app.use(errorHandler);
