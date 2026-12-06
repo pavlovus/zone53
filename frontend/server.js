@@ -1,5 +1,6 @@
 import compression from "compression";
 import express from "express";
+import { Readable } from "node:stream";
 import { createRequestHandler } from "@react-router/express";
 
 const isProduction = process.env.NODE_ENV === "production";
@@ -26,8 +27,10 @@ app.all(["/api", "/api/*splat"], async (req, res) => {
   try {
     const targetUrl = new URL(req.originalUrl, backendUrl);
     const headers = new Headers();
+    // The body is re-sent below, so its own length and framing headers go.
+    const skip = new Set(["host", "content-length", "transfer-encoding", "connection", "expect"]);
     for (const [key, val] of Object.entries(req.headers)) {
-      if (val && key.toLowerCase() !== "host") {
+      if (val && !skip.has(key.toLowerCase())) {
         headers.set(key, Array.isArray(val) ? val.join(", ") : val);
       }
     }
@@ -39,8 +42,15 @@ app.all(["/api", "/api/*splat"], async (req, res) => {
       method: req.method,
       headers,
     };
-    if (req.method !== "GET" && req.method !== "HEAD" && req.body) {
-      init.body = JSON.stringify(req.body);
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      if (req.is("application/json")) {
+        // Already parsed by express.json() above.
+        if (req.body) init.body = JSON.stringify(req.body);
+      } else {
+        // Anything else (form uploads with files) is streamed through as is.
+        init.body = Readable.toWeb(req);
+        init.duplex = "half";
+      }
     }
 
     const response = await fetch(targetUrl.toString(), init);
