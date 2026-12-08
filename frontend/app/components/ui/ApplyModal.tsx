@@ -3,7 +3,8 @@ import React, { useEffect, useRef, useState } from "react";
 /* --------------------------------------------------------------------------
    Application to become one of the 53: a designer tells us who they are,
    where to find them, their best work (a link or a file) and how they think
-   about designing robots. Posts multipart form data to /api/apply; the
+   about designing robots. All of that is required; only "how did you find
+   out about Zone 53" is optional. Posts multipart form data to /api/apply; the
    backend validates again and forwards it (and the file) to Telegram.
    -------------------------------------------------------------------------- */
 
@@ -22,10 +23,11 @@ type Fields = {
   social: string;
   portfolio: string;
   mindset: string;
+  source: string; // how they found out about Zone 53: the one optional field
 };
 type Errors = Partial<Record<keyof Fields, string>>;
 
-const EMPTY: Fields = { name: "", email: "", social: "", portfolio: "", mindset: "" };
+const EMPTY: Fields = { name: "", email: "", social: "", portfolio: "", mindset: "", source: "" };
 
 function validate(f: Fields, file: File | null): Errors {
   const e: Errors = {};
@@ -195,12 +197,12 @@ export function ApplyModal({ open, onClose }: Props) {
               <div className="grid sm:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="apply-name" className={label}>Name</label>
-                  <input ref={firstRef} id="apply-name" name="name" autoComplete="name" value={f.name} onChange={set("name")} className={field} {...aria("name")} />
+                  <input ref={firstRef} id="apply-name" name="name" autoComplete="name" required aria-required="true" value={f.name} onChange={set("name")} className={field} {...aria("name")} />
                   {err("name")}
                 </div>
                 <div>
                   <label htmlFor="apply-email" className={label}>Email</label>
-                  <input id="apply-email" name="email" type="email" autoComplete="email" value={f.email} onChange={set("email")} className={field} {...aria("email")} />
+                  <input id="apply-email" name="email" type="email" autoComplete="email" required aria-required="true" value={f.email} onChange={set("email")} className={field} {...aria("email")} />
                   {err("email")}
                 </div>
               </div>
@@ -209,7 +211,7 @@ export function ApplyModal({ open, onClose }: Props) {
                 <label htmlFor="apply-social" className={label}>
                   Social media <span className={hint}>(handle or link)</span>
                 </label>
-                <input id="apply-social" name="social" placeholder="@you, or instagram / linkedin / x link" value={f.social} onChange={set("social")} className={field} {...aria("social")} />
+                <input id="apply-social" name="social" required aria-required="true" placeholder="@you, or instagram / linkedin / x link" value={f.social} onChange={set("social")} className={field} {...aria("social")} />
                 {err("social")}
               </div>
 
@@ -222,6 +224,7 @@ export function ApplyModal({ open, onClose }: Props) {
                   name="portfolio"
                   type="url"
                   inputMode="url"
+                  aria-required="true"
                   placeholder="https://"
                   value={f.portfolio}
                   onChange={set("portfolio")}
@@ -255,6 +258,8 @@ export function ApplyModal({ open, onClose }: Props) {
                   name="mindset"
                   rows={4}
                   maxLength={1500}
+                  required
+                  aria-required="true"
                   placeholder="What is your approach to designing robots?"
                   value={f.mindset}
                   onChange={set("mindset")}
@@ -262,6 +267,13 @@ export function ApplyModal({ open, onClose }: Props) {
                   {...aria("mindset")}
                 />
                 {err("mindset")}
+              </div>
+
+              <div>
+                <label htmlFor="apply-source" className={label}>
+                  How did you find out about Zone 53? <span className={hint}>(optional)</span>
+                </label>
+                <input id="apply-source" name="source" maxLength={300} value={f.source} onChange={set("source")} className={field} />
               </div>
 
               {/* Honeypot: hidden from people, filled by bots. */}

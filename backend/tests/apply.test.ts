@@ -26,6 +26,19 @@ describe("POST /api/apply", () => {
 
   const okFetch = () => vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ ok: true }) });
 
+  it("includes the optional 'how did you find out' answer, and works without it", async () => {
+    const fetchMock = okFetch();
+    vi.stubGlobal("fetch", fetchMock);
+
+    const withIt = await request(app).post("/api/apply").set("X-Forwarded-For", "198.51.100.40").send({ ...valid, source: "A friend at <b>Epikor</b>" });
+    expect(withIt.status).toBe(200);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).text).toContain("Found Zone 53 via:</b> A friend at &lt;b&gt;Epikor&lt;/b&gt;");
+
+    const without = await request(app).post("/api/apply").set("X-Forwarded-For", "198.51.100.41").send(valid);
+    expect(without.status).toBe(200);
+    expect(JSON.parse(fetchMock.mock.calls[1][1].body).text).toContain("Found Zone 53 via:</b> Not answered");
+  });
+
   it("accepts a JSON application with a portfolio link and sends it to Telegram", async () => {
     const fetchMock = okFetch();
     vi.stubGlobal("fetch", fetchMock);

@@ -54,6 +54,7 @@ export function formatDesignerMessage(app: DesignerInput, meta: LeadMetadata, fi
     `🔗 <b>Portfolio:</b> ${app.portfolio ? escapeHtml(app.portfolio) : "Not provided"}\n` +
     `📎 <b>File:</b> ${fileName ? escapeHtml(fileName) + " (sent below)" : "None"}\n\n` +
     `🧠 <b>Mindset:</b>\n${escapeHtml(app.mindset)}\n\n` +
+    `🧭 <b>Found Zone 53 via:</b> ${app.source ? escapeHtml(app.source) : "Not answered"}\n\n` +
     `————————————\n` +
     `⏱ <b>Timestamp:</b> ${escapeHtml(time)}\n` +
     `🌐 <b>Client IP:</b> ${escapeHtml(meta.ip)}\n` +

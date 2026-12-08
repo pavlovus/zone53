@@ -7,6 +7,8 @@ export const designerSchema = z.object({
   social: z.string().trim().min(2, "Social media must be at least 2 characters").max(300, "Social media cannot exceed 300 characters"),
   portfolio: z.string().trim().max(300, "Portfolio link cannot exceed 300 characters").optional().or(z.literal("")),
   mindset: z.string().trim().min(30, "Mindset must be at least 30 characters").max(1500, "Mindset cannot exceed 1500 characters"),
+  // How they found out about Zone 53: the only optional answer
+  source: z.string().trim().max(300, "Answer cannot exceed 300 characters").optional().or(z.literal("")),
   // Honeypot
   hp_field: z.string().optional(),
 });
