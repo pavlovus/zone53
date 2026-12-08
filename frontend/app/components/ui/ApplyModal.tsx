@@ -15,7 +15,7 @@ interface Props {
 
 export const MAX_FILE_MB = 10;
 const ACCEPT = ".pdf,.png,.jpg,.jpeg,.webp,.zip";
-const EMAIL = "tymofiigusak@epikor.eu";
+const EMAIL = "tymofiigusak@zone53.eu";
 
 type Fields = {
   name: string;

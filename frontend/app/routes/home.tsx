@@ -7,7 +7,7 @@ import { ApplyButton } from "../components/ui/ApplyButton";
 import { ApplyModal } from "../components/ui/ApplyModal";
 import { Cursor } from "../components/ui/Cursor";
 
-const EMAIL = "tymofiigusak@epikor.eu";
+const EMAIL = "tymofiigusak@zone53.eu";
 const SEATS = 53;
 const TAKEN = 3;
 
