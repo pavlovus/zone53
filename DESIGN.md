@@ -1,215 +1,190 @@
 ---
 name: ZONE 53
-description: Tactical Telemetry & Industrial Brutalism for Europe's Flagship Hardware Lab
+description: A quiet black page where robots form out of dots and one yellow button asks you to apply
 colors:
   bg-base: "#000000"
-  bg-carbon: "#080808"
-  surface-plate: "#141414"
-  surface-plate-hover: "#1C1C1C"
-  surface-border: "#262626"
-  surface-border-subtle: "#1F1F1F"
+  surface-dialog: "#0A0A0A"
   text-primary: "#FFFFFF"
-  text-secondary: "#8E8E8E"
-  text-muted: "#5A5A5A"
+  text-lead: "rgba(255, 255, 255, 0.5)"
+  text-secondary: "rgba(255, 255, 255, 0.72)"
+  text-label: "rgba(255, 255, 255, 0.4)"
+  border-subtle: "rgba(255, 255, 255, 0.1)"
+  border-field: "rgba(255, 255, 255, 0.2)"
   accent: "#FFCC00"
-  accent-deep: "#E5B800"
-  accent-glow: "rgba(255, 204, 0, 0.2)"
+  accent-tint: "rgba(255, 204, 0, 0.06)"
+  accent-border: "rgba(255, 204, 0, 0.45)"
+  accent-glow: "rgba(255, 204, 0, 0.28)"
+  error: "#FF6B6B"
 typography:
-  display:
-    fontFamily: '"Druk Hero", "Druk Heavy", sans-serif'
-    fontSize: "clamp(3.5rem, 9.5vw, 11rem)"
-    fontWeight: 900
-    lineHeight: 0.88
-    letterSpacing: "-0.03em"
-  headline:
-    fontFamily: '"Druk Hero", "Druk Heavy", sans-serif'
-    fontSize: "clamp(2rem, 5.5vw, 5.5rem)"
-    fontWeight: 900
-    lineHeight: 0.94
-    letterSpacing: "-0.02em"
-  body:
-    fontFamily: '"HelveticaNeueCyr", "Helvetica Neue", Helvetica, sans-serif'
-    fontSize: "1.125rem"
+  title:
+    fontFamily: '"HelveticaNeueCyr", "Helvetica Neue", Helvetica, Arial, sans-serif'
+    fontSize: "clamp(1.5rem, 1.1rem + 1.6vw, 2.4rem)"
     fontWeight: 400
-    lineHeight: 1.55
-    letterSpacing: "-0.01em"
-  telemetry:
-    fontFamily: '"JetBrains Mono", monospace'
-    fontSize: "0.8125rem"
-    fontWeight: 500
-    lineHeight: 1.3
-    letterSpacing: "0.08em"
+    lineHeight: 1.14
+    letterSpacing: "-0.025em"
+  dialog-title:
+    fontFamily: '"HelveticaNeueCyr", "Helvetica Neue", Helvetica, Arial, sans-serif'
+    fontSize: "1.875rem"
+    fontWeight: 300
+  body:
+    fontFamily: '"HelveticaNeueCyr", "Helvetica Neue", Helvetica, Arial, sans-serif'
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.625
+  manifesto:
+    fontFamily: '"HelveticaNeueCyr", "Helvetica Neue", Helvetica, Arial, sans-serif'
+    fontSize: "13px"
+    fontWeight: 400
+    letterSpacing: "-0.005em"
+  label:
+    fontFamily: '"JetBrains Mono", "SF Mono", Menlo, Consolas, monospace'
+    fontSize: "10px"
+    fontWeight: 400
+    letterSpacing: "0.2em"
 rounded:
   none: "0px"
-  chamfer-sm: "4px"
-  chamfer-md: "8px"
 components:
-  button-primary:
+  button-apply:
+    backgroundColor: "{colors.accent-tint}"
+    textColor: "{colors.accent}"
+    padding: "0 38px"
+    height: "48px"
+    rounded: "{rounded.none}"
+  button-apply-hover:
     backgroundColor: "{colors.accent}"
     textColor: "#000000"
-    padding: "16px 36px"
-    typography: "{typography.telemetry}"
-  button-primary-hover:
-    backgroundColor: "{colors.accent-deep}"
-  button-secondary:
-    backgroundColor: "{colors.surface-plate}"
+  button-solid:
+    backgroundColor: "{colors.accent}"
+    textColor: "#000000"
+    padding: "0 28px"
+    height: "48px"
+    rounded: "{rounded.none}"
+  button-solid-hover:
+    backgroundColor: "#FFFFFF"
+    textColor: "#000000"
+  button-line:
+    backgroundColor: "transparent"
     textColor: "{colors.text-primary}"
-    padding: "16px 32px"
+    padding: "0 24px"
+    height: "48px"
     rounded: "{rounded.none}"
 ---
 
-# Design System: Tactical Telemetry & Industrial Brutalism
+# Design System: ZONE 53
+
+This describes the current one-page site. Its styles are in `frontend/app/app.css`, from the "ONE-PAGE (minimal)" section down, and in `frontend/app/components/ui/`. The hangar photo hero, chamfered cards, hazard ribbons and clearance dossier belong to earlier versions and are not part of this system.
 
 ## 1. Overview
-The design language of **ZONE 53** is rooted in **Industrial Brutalism, Classified Skunkworks Telemetry, and Heavy Hardware Architecture**. 
 
-It rejects generic commercial SaaS tropes (no purple mesh gradients, no friendly rounded pill cards, no floating dropshadows, no fake glassmorphism). Instead, it reflects the physical reality of a robotics laboratory in a Polish field: high-tensile steel, carbon fiber composites, electronic HUD interfaces, optical sensors, and warning hazard markers.
+A black screen, one sentence, one button. Behind them, robots form out of dots, drift past and dissolve. The page stays quiet so that the robots and the yellow button carry the attention.
 
-The North Star:
-> **"A classified aerospace testing facility declassifying its vision for high-clearance institutional partners."**
+Three ideas repeat throughout:
 
----
+* **Dots**: robots, the logo and the Apply hover are all made of small points.
+* **Diamonds**: the logo frame, the seats and the cursor share the same rotated square.
+* **Yellow means 53**: yellow marks the logo, taken seats, actions and some of the robots.
 
 ## 2. Colors
-The color architecture is an uncompromising, disciplined **strict tricolor system**:
 
-### Primitive Palette
-* **Deep OLED Black (`#000000`)**: The dominant substrate. Uncompromising, deep, and void-like.
-* **Carbon Graphite (`#080808` / `#141414`)**: Technical plate backgrounds and secondary structure surfaces.
-* **Hairline Border Carbon (`#262626`)**: 1px solid dividing rules and grid borders.
-* **Stark White (`#FFFFFF`)**: Primary macro-typography, brand wordmarks, and high-contrast structural data.
-* **Muted Technical Gray (`#8E8E8E` / `#5A5A5A`)**: Secondary descriptive copy, coordinates, and telemetry metadata.
-* **Epikor Catalyst Yellow (`#FFCC00` / `#FFCC01`)**: The sole vibrant accent. Represents electrical energy, activation, robotics telemetry, and high-priority actions.
+* **Black (`#000000`)** is the page. The dialog is one step lighter (`#0A0A0A`) with a thin white border at 10% opacity.
+* **White** is the text. Hierarchy comes from opacity, not from extra greys: full white for the statement, 72% for the manifesto, 50% for the title's lead-in and field labels.
+* **Epikor yellow (`#FFCC00`)** is the only accent.
+* **Red (`#FF6B6B`)** appears only in form errors.
 
-### Usage Rules
-1. **Never introduce unvetted secondary hues** (no blue links, no purple glows, no emerald highlights). All accents route through Epikor Yellow.
-2. Background is strictly dark. No light mode toggles.
-3. Contrast ratios for body copy on `#000000` must meet or exceed WCAG AAA (minimum 7:1 for body copy).
-
----
+The site is dark only.
 
 ## 3. Typography
-Typography is the structural skeleton of the entire site. We establish a three-tier typographic hierarchy:
 
-### 3.1 Macro-Display: `Druk Heavy`
-* **Role**: Monumental statement headlines, hero brand marks, section identifiers.
-* **Style**: Uppercase only, tightly tracked (`letter-spacing: -0.02em` to `-0.04em`), tight leading (`0.85` to `0.95`).
-* **Feeling**: Imposing, monumental, industrial.
+* **Helvetica Neue** (`HelveticaNeueCyr`, weights 300, 400 and 700) sets the title, body text, form and Apply button. The title is modest in size, with tight tracking and balanced line breaks.
+* **JetBrains Mono** sets small uppercase labels with wide tracking: the seats legend, "Our manifesto", field labels and the dialog buttons.
+* **Druk** is not used for text on the current page. It appears only as lettering in the link preview image.
 
-### 3.2 Human Interface / Prose: `HelveticaNeueCyr`
-* **Role**: Mission statements, descriptive text, benefit descriptions, dialog explanations.
-* **Variants**:
-  * `Bold (700)`: Section subheads and card titles.
-  * `Roman (400)`: Body reading paragraphs, form labels.
-  * `Light (300)`: Lead introductory phrases.
-* **Feeling**: Classic Swiss typographic precision and clinical neutrality.
-
-### 3.3 Tactical Telemetry: `JetBrains Mono`
-* **Role**: Metadata, timestamps, coordinates (`52°13'N 21°00'E`), status pills, unit numbers, input placeholders, buttons.
-* **Style**: Monospace, generous tracking (`0.05em` to `0.1em`), technical brackets `[01/08]`, `// LAT-LON`, uppercase accents.
-* **Feeling**: Raw terminal data and live aerospace telemetry.
-
----
+The title has two tones: "A closed circle of the world's" in grey, then "53 finest robotics visionaries." in white.
 
 ## 4. Layout
-* **Grid Structure**: Rigid 12-column architectural grid with visible 1px hairline dividers (`border-white/10`).
-* **Asymmetric Rhythms**: Monumental typography paired with staggered card blocks and wide negative space.
-* **Viewport Boundaries**:
-  * Desktop design space: 1920px container max-width with structured margins (`px-6 md:px-12 lg:px-20`).
-  * Mobile adaptation: Aggressive collapse to 1-column technical stack; zero horizontal overflow.
-* **Physical Anchor**: Hero section anchors directly on the photograph of the yellow hangar (`house.webp`), treated as a physical monument.
 
----
+The page fills one screen (`100svh`) and does not scroll.
+
+| Position | Content |
+| :--- | :--- |
+| Top centre | ZONE 53 wordmark |
+| Centre | Dot logo, title, Apply button |
+| Bottom left | Seats graph |
+| Bottom centre | Manifesto (from 768px up; on smaller screens it sits under the button) |
+| Bottom right | Contact link |
+
+* A soft dark halo behind the centre keeps the copy readable.
+* Mark new text and controls with `data-avoid`, so robots keep clear of them.
+* The dialog slides up from the bottom edge on phones and is centred from 640px up, at most 576px wide.
 
 ## 5. Elevation & Depth
-* **Zero Drop Shadows**: Traditional soft fuzzy CSS box-shadows (`box-shadow: 0 10px 30px rgba(0,0,0,0.1)`) are **strictly prohibited**.
-* **Layering Via Value**: Depth is created solely through tonal value shifts:
-  * Level 0 (Base): `#000000`
-  * Level 1 (Structural panels): `#080808` with `border: 1px solid #222222`
-  * Level 2 (Interactive plates): `#141414` with `border: 1px solid #333333`
-* **Backdrop Filtration**: Subtle blur (`backdrop-blur-md` with `bg-black/80`) allowed exclusively for modal overlays and sticky telemetry navigation.
 
----
+Depth comes from the dot field: robots grow as they approach and dissolve before they get too close. Interface elements stay flat.
 
-## 6. Shapes & Form Language
-* **Chamfered / HUD Angled Cuts**:
-  * Interactive cards, status badges, and primary action buttons utilize polygon chamfered cuts (45° corner slices) via CSS `clip-path` or SVG framing.
-  * Example chamfer syntax:
-    ```css
-    clip-path: polygon(
-      0 0,
-      calc(100% - 10px) 0,
-      100% 10px,
-      100% 100%,
-      10px 100%,
-      0 calc(100% - 10px)
-    );
-    ```
-* **Structural Crosshairs & Technical Brackets**:
-  * Corner marks (`+`, `[`, `]`, `///`) anchor technical cards to evoke engineered blueprints.
+* The dialog sits on a black backdrop at 80% opacity with a slight blur.
+* Glow is reserved for yellow: the active Apply button and taken seats.
+* There are no drop shadows.
 
----
+## 6. Shapes
 
-## 7. Components & Micro-Interactions
+* Corners are square everywhere.
+* Lines are 1px.
+* The Apply button has corner ticks at the top left and bottom right.
+* The file control uses a dashed border to read as a drop-in slot. It opens a file picker; drag and drop is not supported.
 
-### 7.1 Action Buttons (Primary)
-* High-impact Epikor Yellow substrate (`#FFCC00`) with pitch black bold text (`#000000`).
-* Chamfered corners.
-* Hover: Heavy cinematic scale push (`scale(1.02)`) with deep yellow shift (`#E5B800`) over 400ms.
-* Active: Physical depress (`scale(0.98)`).
+## 7. Components
 
-### 7.2 Technical Data Cards
-* Background `#0C0C0C` with 1px hairline border `#222222`.
-* Header carries monospace unit tag (`[UNIT-01]`, `[PERK-08]`).
-* Subtle amber/yellow hover hairline transition (`border-white/20 -> border-[#FFCC00]/60`).
+### Idea space
+Up to three robots at once, picked from seven designs, with about 40% drawn in yellow and the rest in white. Each gathers from scattered dots, turns slowly and may morph into another. The pointer pushes nearby dots; a click outside controls sends a shockwave. The pointer never moves the camera.
 
-### 7.3 Classified Dossier Clearance Flow (Top-Secret Document Interface)
-* **Archetype**: A classified military aerospace clearance file (`DOSSIER // FILE #Z53-2026-X`) framed in an authentic carbon/manila-dossier container with crosshair corners (`+`) and technical classification labels (`[CLASSIFICATION: TOP SECRET // DECLASSIFIED COHORT 2026]`).
-* **Visual Layering & Watermarks**:
-  * Backdrop: `#000000` with 92% opacity, subtle CRT scanlines, and an authentic film-grain noise texture.
-  * Document watermark: Faint diagonal repeating vector stamp `[ZONE 53 // CLASSIFIED ACCESS // EYES ONLY]` at 4% white opacity.
-  * Redacted Text Decode: Labels and instructional headers begin behind blacked-out redacted rectangles (`████████`), which unscramble and decode with a cybernetic teleprinter effect as the document opens or sections activate.
-* **Interactive Gamified Mechanics**:
-  * **Real-time Clearance Level Meter**: Monospace progress gauge (`CLEARANCE PROGRESS: [▓▓▓░░░░░░░] 35% // STAGE: IDENTITY CONFIRMATION`).
-  * **Mechanical Stamps**: Animated ink stamps with angle jitter:
-    * Initial state: Slanted red/yellow box `[PENDING AUTHORIZATION]` (`transform: rotate(-4deg)`).
-    * Submitting state: `[DECRYPTING TRANSMISSION...]`.
-    * Success state: High-impact stamped imprint `[ACCESS AUTHORIZED // DISPATCHED]` (`transform: rotate(-2deg)`).
-  * **Biometric / Physical Authorization Touchpoint**: An interactive press-and-hold thumbprint or digital cipher key switch to finalize and seal the dossier before satellite dispatch.
-  * **Input Fields**: Monospace typed style (`JetBrains Mono`), typewriter cursor blink (`▋`), 1px hairlines, and laser-yellow focus reticle (`border-color: #FFCC00; box-shadow: 0 0 12px rgba(255, 204, 0, 0.25)`).
-* **Audio-Tactile Feedback**:
-  * Lightweight Web Audio API synthesized mechanical relay clicks on keystroke/step changes, and a low-frequency hydraulic seal chime on transmission (with global HUD mute toggle).
+### Dot logo
+The 53 diamond in yellow dots. It gathers on load, sways gently, and its dots shy away from the pointer.
 
----
+### Apply button
+Yellow text in a thin yellow frame on a faint yellow tint. On hover or keyboard focus, a grid of dots sweeps in from the side the pointer entered and settles into solid yellow with a black label. On leave, the dots shrink away toward the side the pointer left by.
 
-## 8. Motion & Physics (Heavy Cinematic Mass)
-Following Emil Kowalski's craft principles tuned for heavy machinery:
+### Seats graph
+53 small diamonds in rows of 18. Taken seats are solid yellow with a glow; open seats are thin white outlines. The legend gives the same numbers in text.
 
-1. **Heavy Cinematic Mass (400–700ms)**:
-   * Transitions avoid frantic, jittery spring bounces. They feel weighted, industrial, and hydraulic.
-   * Standard entrance duration: `500ms` with custom hydraulic easing: `cubic-bezier(0.16, 1, 0.3, 1)`.
-2. **GPU Compositor Purity**:
-   * Animate strictly `transform` and `opacity`. Never animate `height`, `margin`, `padding`, or `border-width`.
-3. **Continuous Natural Scroll (Lenis)**:
-   * Smooth inertia scroll without locking `body` or hijacking gestures.
-   * Parallax layers move in physical depth planes (sky layer vs hangar layer vs typography layer).
-4. **Reduced Motion Compliance**:
-   * `@media (prefers-reduced-motion: reduce)` must immediately disable all parallax and transitions, defaulting to instantaneous state shifts.
+### Application form
+Fields have only a bottom line, which turns yellow on focus. Labels sit above in small mono capitals, and errors appear under the field in red. The main button is solid yellow and turns white on hover. After sending, a short thank-you message replaces the form.
 
----
+### Cursor
+With a mouse or trackpad, a small dot follows the pointer and a diamond outline trails behind. Over clickable elements the outline grows and brightens and the dot disappears. Over text fields the native cursor returns.
 
-## 9. Do's and Don'ts
+## 8. Motion
 
-### DO:
-* **DO** use the authentic physical hangar image (`house.webp`) with raw fidelity.
-* **DO** apply `JetBrains Mono` for all data badges, coordinates, and technical labels.
-* **DO** treat `Druk Heavy` as monumental architecture, using tight line heights and negative letter-spacing.
-* **DO** keep cards grounded with chamfered geometry and precise 1px hairline borders.
-* **DO** ensure the Epikor Yellow `#FFCC00` shines like a laser beam against the deep black canvas.
+| Motion | Timing |
+| :--- | :--- |
+| Hero elements rise in | 1s, staggered by up to 240ms |
+| Seats appear one by one | 0.5s each, 18ms apart, after 500ms |
+| Dialog rises in | 0.35s |
+| Robot gathers from dots | 0.85s |
+| Robot morphs into another | 1.8s |
+| Apply dots sweep across | about 0.4s |
 
-### DON'T:
-* **DON'T** use purple, blue, cyan, or pastel gradients.
-* **DON'T** use soft rounded pill buttons (e.g. `rounded-full`) or bubbly consumer UI shapes.
-* **DON'T** use generic SaaS card shadows (`shadow-lg`).
-* **DON'T** invent fake statistics, fake partner logos, or fake testimonials.
-* **DON'T** hide body content behind complicated scroll triggers that break keyboard navigation or screen readers.
+* Entrances use `cubic-bezier(0.2, 0.7, 0.2, 1)`: quick to start, soft to land.
+* With `prefers-reduced-motion`, entrances are skipped, the robots and logo hold still, pointer effects on the dots are off, and the Apply button fills without the sweep.
+
+## 9. Accessibility
+
+* Decorative canvases are hidden from screen readers. The seats graph has a text label.
+* The dialog traps focus, closes on Escape and returns focus to where it was.
+* Every control needs a visible focus style. Form fields use the yellow line instead of an outline.
+* **Known gap**: text at 40% white or below has less than 4.5:1 contrast on black (about 3.7:1 at 40%, 2.5:1 at 30%). This affects the manifesto label, the seats legend, and the form hints and placeholders. Do not use these levels for new text that people need to read.
+
+## 10. Do's and Don'ts
+
+**Do**
+
+* Keep the page to one statement and one main action.
+* Build new visuals from dots, diamonds and thin lines.
+* Use yellow for things that matter or can be acted on.
+* Keep the numbers in the seats graph true.
+
+**Don't**
+
+* Add a second accent color, gradients or rounded pill shapes.
+* Let animation cross the text or delay the Apply button.
+* Bring back hangar photos, hazard stripes, stamps or "classified" wording.
+* Use invented statistics, logos or testimonials.

@@ -1,11 +1,11 @@
 {
-  "name": "ZONE 53 — Robotics Design Lab",
+  "name": "ZONE 53",
   "short_name": "ZONE 53",
-  "description": "A robotics design lab near Warsaw, Poland.",
+  "description": "A closed circle of the world's 53 finest robotics visionaries.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",
-  "theme_color": "#FFCC00",
+  "theme_color": "#000000",
   "icons": [
     {
       "src": "/icon-192.png?v=2",

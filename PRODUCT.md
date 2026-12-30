@@ -54,7 +54,7 @@ Visitors arrive on desktop or on a phone, often from a shared link. The whole si
 ## Brand Commitments
 
 * **Colors**: black (`#000000`), white (`#FFFFFF`) and Epikor yellow (`#FFCC00`).
-* **Type**: Druk for display, Helvetica Neue for text, JetBrains Mono for small labels.
+* **Type**: Helvetica Neue for the title and text, JetBrains Mono for small labels. Druk survives only as lettering in the link preview image.
 * **Logo**: the 53 inside a diamond. The diamond repeats in the seats graph and the cursor.
 * **Voice**: short, plain and confident. No sales language.
 
